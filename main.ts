@@ -66,9 +66,16 @@ function validateEntry(text: string): number {
   if (text.trim().length === 0) {
     throw new Error("Entry must not be only whitespace.");
   }
+  // A stray newline at either end would silently inflate the character
+  // count and change what the grader reads, so reject it loudly.
+  if (text !== text.trim()) {
+    throw new Error("Entry must not start or end with whitespace.");
+  }
   // The judge's brief requires all five parts; fail loudly if one is
   // ever edited out of the recipe.
   const required = [
+    "SMOKY KECAP-CARAMEL FRIED RICE",
+    "(serves 2)",
     "SAUCE",
     "WOK:",
     "VARIATIONS:",
